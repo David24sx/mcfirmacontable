@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MC Firma Contable | Ureña, Táchira</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuración personalizada de la paleta de colores -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0F172A',
+                        lilac: '#A78BFA',
+                        cloud: '#F1F5F9',
+                        pure: '#FFFFFF',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para los iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS CSS para animaciones -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Efecto Cristal solicitado */
+        .glass-effect {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 32px;
+        }
+
+        /* Suavizado de transiciones generales */
+        .transition-all {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 300ms;
+        }
+    </style>
+</head>
+<body class="bg-pure text-navy antialiased">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full bg-pure/90 backdrop-blur-md z-50 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo actualizado a logo1.jpg -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer group" onclick="window.scrollTo(0,0)">
+                    <img src="logo1.jpg" alt="MC Logo" class="h-14 w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x50?text=Logo+MC';">
+                    <div class="text-xs font-semibold leading-tight border-l-2 border-cloud pl-2 hidden sm:block text-gray-500 transition-colors duration-300 group-hover:text-lilac">
+                        Firma<br>Contable
+                    </div>
+                </div>
+
+                <!-- Menú Desktop con animaciones Hover -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="text-navy font-medium relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-lilac after:transition-all after:duration-300 hover:after:w-full hover:text-lilac transition-colors">Inicio</a>
+                    <a href="#servicios" class="text-navy font-medium relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-lilac after:transition-all after:duration-300 hover:after:w-full hover:text-lilac transition-colors">Servicios</a>
+                    <a href="#nosotros" class="text-navy font-medium relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-lilac after:transition-all after:duration-300 hover:after:w-full hover:text-lilac transition-colors">Sobre la Firma</a>
+                    <a href="#contacto" class="bg-lilac hover:bg-purple-500 text-pure px-5 py-2 rounded-lg font-semibold transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5">Contacto</a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-navy hover:text-lilac focus:outline-none transition-colors">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-pure border-t border-cloud">
+            <div class="px-2 pt-2 pb-4 space-y-1 sm:px-3">
+                <a href="#inicio" class="block px-3 py-2 text-navy font-medium hover:bg-cloud rounded-md">Inicio</a>
+                <a href="#servicios" class="block px-3 py-2 text-navy font-medium hover:bg-cloud rounded-md">Servicios</a>
+                <a href="#nosotros" class="block px-3 py-2 text-navy font-medium hover:bg-cloud rounded-md">Sobre la Firma</a>
+                <a href="#contacto" class="block px-3 py-2 text-lilac font-bold hover:bg-cloud rounded-md">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección Héroe (Inicio) -->
+    <section id="inicio" class="pt-28 pb-16 md:pt-40 md:pb-24 bg-pure overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <!-- Textos Héroe con animaciones de entrada -->
+                <div data-aos="fade-right" data-aos-duration="1000">
+                    <span class="text-lilac font-bold tracking-wider uppercase text-sm mb-4 block">Firma Contable en Ureña, Táchira</span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-navy leading-tight mb-6">
+                        La tranquilidad de tu empresa, <span class="text-lilac">en manos expertas.</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed max-w-lg">
+                        Delega tus registros comerciales y obligaciones fiscales con total confianza. Combinamos la seriedad contable con un enfoque moderno para que emprendedores y empresas en la frontera se enfoquen en lo más importante: hacer crecer su negocio.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 relative z-10">
+                        <!-- Fondo difuminado para resaltar el Glass Effect -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-full bg-lilac/30 blur-2xl -z-10 rounded-full"></div>
+                        
+                        <a href="#contacto" class="glass-effect text-navy hover:text-lilac font-semibold text-center py-3 px-8 transition-all transform hover:-translate-y-1">
+                            Agendar asesoría gratuita
+                        </a>
+                        <a href="#servicios" class="glass-effect text-navy hover:text-lilac font-semibold text-center py-3 px-8 transition-all transform hover:-translate-y-1">
+                            Ver servicios
+                        </a>
+                    </div>
+                </div>
+                <!-- Imagen Héroe -->
+                <div class="relative" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                    <div class="absolute inset-0 bg-lilac/20 rounded-3xl transform translate-x-4 translate-y-4 -z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Profesional contable trabajando con tranquilidad" 
+                         class="rounded-3xl shadow-2xl object-cover h-[400px] w-full"
+                         onerror="this.src='https://via.placeholder.com/800x600?text=Servicios+Contables'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Servicios -->
+    <section id="servicios" class="py-20 bg-cloud overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up" data-aos-duration="800">
+                <h2 class="text-3xl md:text-4xl font-bold text-navy mb-4">Soluciones integrales para cada etapa de tu negocio</h2>
+                <div class="h-1 w-20 bg-lilac mx-auto rounded"></div>
+            </div>
+
+            <!-- Cuadrícula de Servicios con animaciones Hover -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Tarjeta 1 -->
+                <div class="bg-pure rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all border-t-4 border-transparent hover:border-lilac group hover:-translate-y-2 cursor-default" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-cloud rounded-xl flex items-center justify-center mb-6 group-hover:bg-lilac/10 transition-colors">
+                        <i class="fas fa-file-invoice-dollar text-2xl text-lilac transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3 transition-colors duration-300 group-hover:text-lilac">Gestión Tributaria SENIAT</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Evita multas y dolores de cabeza. Nos encargamos de tus declaraciones de IVA, ISLR, retenciones y la correcta gestión ante el portal del SENIAT.
+                    </p>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="bg-pure rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all border-t-4 border-transparent hover:border-lilac group hover:-translate-y-2 cursor-default" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-cloud rounded-xl flex items-center justify-center mb-6 group-hover:bg-lilac/10 transition-colors">
+                        <i class="fas fa-users-cog text-2xl text-lilac transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3 transition-colors duration-300 group-hover:text-lilac">Trámites Parafiscales</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Mantén tu nómina y solvencias al día. Gestionamos tus obligaciones ante el IVSS, FAOV, INCES y el Ministerio del Trabajo.
+                    </p>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="bg-pure rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all border-t-4 border-transparent hover:border-lilac group hover:-translate-y-2 cursor-default" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 bg-cloud rounded-xl flex items-center justify-center mb-6 group-hover:bg-lilac/10 transition-colors">
+                        <i class="fas fa-boxes text-2xl text-lilac transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3 transition-colors duration-300 group-hover:text-lilac">Control de Inventarios</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Protege tu capital. Implementamos sistemas de control y auditorías físicas para que sepas exactamente con qué mercancía cuentas.
+                    </p>
+                </div>
+
+                <!-- Tarjeta 4 -->
+                <div class="bg-pure rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all border-t-4 border-transparent hover:border-lilac group hover:-translate-y-2 cursor-default" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-14 h-14 bg-cloud rounded-xl flex items-center justify-center mb-6 group-hover:bg-lilac/10 transition-colors">
+                        <i class="fas fa-wallet text-2xl text-lilac transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3 transition-colors duration-300 group-hover:text-lilac">Finanzas Personales</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Certificaciones de ingresos y balances personales. Te asesoramos paso a paso para la formalización exitosa de tu empresa.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Sobre Nosotros -->
+    <section id="nosotros" class="py-20 bg-pure overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="zoom-in" data-aos-duration="1000">
+            <h2 class="text-3xl md:text-4xl font-bold text-navy mb-6">Entendemos la dinámica comercial de la frontera</h2>
+            <p class="text-lg text-gray-600 mb-10 leading-relaxed">
+                Operar en Ureña requiere agilidad. En <span class="font-bold text-navy transition-colors hover:text-lilac">MC Firma Contable</span>, somos aliados estratégicos. Traducimos la complejidad fiscal en datos claros para tus decisiones.
+            </p>
+            <a href="#contacto" class="inline-flex items-center justify-center px-8 py-3 border-2 border-lilac text-navy hover:bg-lilac hover:text-pure font-semibold rounded-xl transition-all hover:shadow-lg transform hover:-translate-y-1 group">
+                Conoce nuestro método de trabajo
+                <i class="fas fa-arrow-right ml-2 transition-transform duration-300 group-hover:translate-x-1"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto Actualizada -->
+    <section id="contacto" class="py-20 bg-cloud overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-pure rounded-3xl shadow-xl overflow-hidden" data-aos="fade-up" data-aos-duration="1000">
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    
+                    <!-- Info de Contacto con Redes -->
+                    <div class="bg-navy p-10 md:p-12 text-pure flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 rounded-full bg-lilac/20 blur-2xl"></div>
+                        <div class="absolute bottom-0 left-0 -ml-8 -mb-8 w-32 h-32 rounded-full bg-lilac/20 blur-2xl"></div>
+                        
+                        <div class="relative z-10">
+                            <h2 class="text-3xl font-bold mb-4">¿Listo para poner en orden tus finanzas?</h2>
+                            <p class="text-gray-300 mb-10 text-sm">Escríbenos y evaluemos sin compromiso el estado contable de tu negocio.</p>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-start group">
+                                    <i class="fab fa-whatsapp mt-1 text-lilac text-xl w-8 transition-transform group-hover:scale-120"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-sm">WhatsApp</h4>
+                                        <p class="text-gray-300 text-sm">+58 414-7387844</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start group">
+                                    <i class="fas fa-envelope mt-1 text-lilac text-xl w-8 transition-transform group-hover:scale-120"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-sm">Correo Electrónico</h4>
+                                        <p class="text-gray-300 text-xs sm:text-sm break-all">maribelservicioscontables24@gmail.com</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start group">
+                                    <i class="fab fa-instagram mt-1 text-lilac text-xl w-8 transition-transform group-hover:scale-120"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-sm">Instagram</h4>
+                                        <p class="text-gray-300 text-sm">@mc_contable24</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start group">
+                                    <i class="fab fa-tiktok mt-1 text-lilac text-xl w-8 transition-transform group-hover:scale-120"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-sm">TikTok</h4>
+                                        <p class="text-gray-300 text-sm">@mc24contable</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulario -->
+                    <div class="p-10 md:p-12">
+                        <form onsubmit="event.preventDefault();" class="space-y-6">
+                            <div>
+                                <label for="nombre" class="block text-sm font-medium text-navy mb-1">Nombre o Empresa</label>
+                                <input type="text" id="nombre" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-lilac focus:border-transparent outline-none transition" placeholder="Tu nombre">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="correo" class="block text-sm font-medium text-navy mb-1">Correo</label>
+                                    <input type="email" id="correo" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-lilac focus:border-transparent outline-none transition" placeholder="tu@correo.com">
+                                </div>
+                                <div>
+                                    <label for="telefono" class="block text-sm font-medium text-navy mb-1">Teléfono</label>
+                                    <input type="tel" id="telefono" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-lilac focus:border-transparent outline-none transition" placeholder="04xx-xxx-xxxx">
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full bg-lilac hover:bg-purple-500 text-pure font-bold py-3 px-4 rounded-xl transition-all shadow-md hover:shadow-lg hover:shadow-lilac/30 transform hover:-translate-y-1">
+                                Enviar Mensaje
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de Página -->
+    <footer class="bg-navy py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+            
+            <div class="text-3xl font-bold tracking-tighter text-pure">
+                M<span class="text-lilac">C</span>
+            </div>
+
+            <p class="text-gray-400 text-xs">
+                &copy; <span id="year"></span> MC - Firma Contable. Ureña, Táchira. Todos los derechos reservados.
+            </p>
+
+            <div class="flex space-x-6 text-gray-400 items-center justify-center">
+                <a href="https://instagram.com/mc_contable24" target="_blank" class="hover:text-lilac transition text-xl"><i class="fab fa-instagram"></i></a>
+                <a href="https://tiktok.com/@mc24contable" target="_blank" class="hover:text-lilac transition text-xl"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts de Funcionalidad -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            offset: 50,
+            duration: 800,
+            easing: 'ease-out-cubic',
+        });
+    </script>
+</body>
+</html>
